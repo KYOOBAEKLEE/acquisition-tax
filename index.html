@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>취득세 계산기 2026 · 아파트 매매 취득세 (다주택 중과·생애최초 감면·농특세 포함)</title>
+<meta name="description" content="주택·아파트 매매 취득세를 지방교육세·농어촌특별세까지 합쳐 바로 계산합니다. 6~9억 구간 세율 산식, 조정대상지역 2주택 8%·3주택 12% 중과, 생애최초 200만·300만원 감면, 85㎡ 초과 농특세를 법령 원문 기준으로 반영.">
+<link rel="canonical" href="https://kyoobaeklee.github.io/acquisition-tax/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="취득세 계산기 — 아파트 매매·다주택 중과·생애최초 감면">
+<meta property="og:description" content="7억 아파트 취득세는? 조정지역 2주택이면? 지방교육세·농특세까지 합계로 보여줍니다.">
+<meta property="og:url" content="https://kyoobaeklee.github.io/acquisition-tax/">
+<meta property="og:locale" content="ko_KR">
+<style>
+  :root { --c:#1f6feb; --bg:#f6f8fa; --warn:#cf222e; --ok:#1a7f37; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:#1f2328; line-height:1.6; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.4rem; margin:8px 0 4px; }
+  h2 { font-size:1.15rem; margin-top:32px; }
+  h3 { font-size:1rem; margin:16px 0 4px; }
+  .card { background:#fff; border:1px solid #d0d7de; border-radius:12px; padding:16px; margin:16px 0; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input, select { width:100%; font-size:1.1rem; padding:9px; border:1px solid #d0d7de; border-radius:8px; background:#fff; }
+  .row { display:flex; gap:8px; } .row > div { flex:1; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; }
+  td, th { padding:8px 4px; border-bottom:1px solid #eaeef2; text-align:left; }
+  td:last-child, th:last-child { text-align:right; font-weight:600; }
+  tr.big td { font-size:1.2rem; color:var(--c); }
+  .sub { color:#59636e; font-size:.9rem; }
+  a.next { display:block; background:#fff; border:1px solid var(--c); border-radius:12px; padding:12px 16px; margin:8px 0; color:var(--c); font-weight:600; text-decoration:none; }
+  .src { background:#fff8e1; border:1px solid #f0d58c; border-radius:12px; padding:12px 16px; font-size:.9rem; }
+  footer { color:#59636e; font-size:.85rem; margin:32px 0; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9707890119479925" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<h1>취득세 계산기 (2026년 기준)</h1>
+<p class="sub">집이나 상가를 살 때 내는 취득세를 지방교육세·농어촌특별세까지 더해 보여줍니다. 지방세법 제11조·제13조의2·제151조와 지방세특례제한법 제36조의3 원문(2026-12-07 확인)을 그대로 옮겼습니다.</p>
+
+<section class="card" aria-label="취득세 계산">
+  <div class="row">
+    <div><label for="kind">무엇을 사나요</label><select id="kind">
+      <option value="house">주택 (아파트·빌라·단독, 매매)</option>
+      <option value="other">토지·상가·사무실·업무용 오피스텔 (매매)</option></select></div>
+    <div id="nBox"><label for="n">이번 집 포함 주택 수</label><select id="n">
+      <option value="1">1주택 (무주택에서 첫 집)</option><option value="2">2주택</option><option value="3">3주택</option><option value="4">4주택 이상</option><option value="corp">법인이 취득</option></select></div>
+  </div>
+  <label for="price">취득가액 (만원)</label><input id="price" type="number" inputmode="numeric" min="0" step="100" value="50000">
+  <p class="sub">실제 매매가(계약서 금액)를 만원 단위로 넣으세요. 5억 = 50000, 7억 5천 = 75000.</p>
+  <div id="houseOpts">
+    <label><input id="big" type="checkbox" style="width:auto"> 전용면적 85㎡ 초과 (농어촌특별세 붙음)</label>
+    <label id="adjBox"><input id="adj" type="checkbox" style="width:auto"> 산 집이 조정대상지역에 있음 (서울 전역 등)</label>
+    <label id="tempBox" hidden><input id="temp" type="checkbox" style="width:auto"> 일시적 2주택 (이사로 기존 집을 기한 안에 팔 예정)</label>
+    <div id="firstBox"><label for="first">생애최초 주택 구입 감면</label><select id="first">
+      <option value="0">해당 없음</option><option value="2000000">적용 — 한도 200만원 (일반)</option><option value="3000000">적용 — 한도 300만원 (소형 주택·인구감소지역)</option></select></div>
+  </div>
+  <table id="out"><tbody><tr><td>취득가액</td><td>500,000,000원</td></tr><tr><td>적용 세율</td><td>1%</td></tr><tr><td>취득세</td><td>5,000,000원</td></tr><tr><td>지방교육세</td><td>500,000원</td></tr><tr><td>농어촌특별세</td><td>0원</td></tr><tr class="big"><td>합계</td><td>5,500,000원</td></tr></tbody></table>
+  <p class="sub" id="note">실효세율(합계 ÷ 취득가액) 1.1%. 잔금일부터 60일 안에 신고·납부하세요.</p>
+</section>
+
+<article>
+<a class="next" href="/brokerage-fee/">같이 나가는 돈 → 중개수수료(복비) 계산기</a>
+
+<h2>주택 매매 취득세율표 (2026년, 1주택 기준)</h2>
+<table>
+<tr><th>취득가액</th><th>취득세</th><th>지방교육세</th><th>농특세(85㎡ 초과)</th></tr>
+<tr><td>6억원 이하</td><td>1%</td><td>0.1%</td><td>0.2%</td></tr>
+<tr><td>6억원 초과 ~ 9억원 이하</td><td>1.01~2.99%</td><td>취득세율의 10%</td><td>0.2%</td></tr>
+<tr><td>9억원 초과</td><td>3%</td><td>0.3%</td><td>0.2%</td></tr>
+</table>
+<p>6억~9억 구간은 계단식이 아니라 금액에 따라 세율이 조금씩 올라갑니다. 세율(%) = 취득가액(억원) × 2/3 − 3 이고, 소수점 넷째자리(퍼센트로는 둘째자리)까지 반올림합니다. 7억이면 7 × 2/3 − 3 = 1.666…% → 1.67%, 7억 5천이면 정확히 2%, 8억이면 2.33%입니다. 전용 85㎡ 이하(국민주택 규모)는 농어촌특별세가 붙지 않습니다.</p>
+
+<h2>다주택·법인 중과 세율</h2>
+<table>
+<tr><th>이번 집 포함 주택 수</th><th>조정대상지역</th><th>그 외 지역</th></tr>
+<tr><td>1주택</td><td>1~3%</td><td>1~3%</td></tr>
+<tr><td>2주택</td><td>8% (일시적 2주택은 1~3%)</td><td>1~3%</td></tr>
+<tr><td>3주택</td><td>12%</td><td>8%</td></tr>
+<tr><td>4주택 이상·법인</td><td>12%</td><td>12%</td></tr>
+</table>
+<p>중과가 되면 지방교육세는 0.4%로 고정되고, 85㎡ 초과 주택의 농어촌특별세는 8%일 때 0.6%, 12%일 때 1.0%가 됩니다. 그래서 합계 세율은 8% 중과가 8.4%(85㎡ 초과 9.0%), 12% 중과가 12.4%(85㎡ 초과 13.4%)입니다. 주택 수에는 분양권·조합원입주권(2020-08-12 이후 취득분)과 주택분 재산세를 내는 오피스텔도 들어가니 세어 볼 때 빠뜨리지 마세요.</p>
+<p><b>조정대상지역 (2026-07-01 기준)</b>: 서울 25개 구 전체, 경기 과천·광명·하남·의왕시, 성남 분당·수정·중원구, 수원 영통·장안·팔달구, 안양 동안구, 용인 수지·기흥구, 화성 동탄구, 구리시. 지정은 수시로 바뀌므로 계약 전에 국토교통부 공고를 확인하세요. 취득세 중과는 <b>살 때</b> 조정대상지역인지로 판단하고, 지정 고시일 전에 계약금을 낸 매매계약은 지정 전 취득으로 봅니다(지방세법 제13조의2 제4항).</p>
+
+<h2>생애최초 주택 구입 감면</h2>
+<p>본인과 배우자가 집을 가진 적이 없고, 거주하려고 12억원 이하 주택을 사면 계산된 취득세에서 200만원을 빼 줍니다(200만원 이하면 전액 면제). 전용 60㎡ 이하이면서 3억원(수도권 6억원) 이하인 아파트 아닌 공동주택·도시형 생활주택·다가구, 그리고 인구감소지역의 주택은 한도가 300만원입니다. 2028년 12월 31일 취득분까지 적용되고, 산 날부터 3년 안에 팔거나 증여하거나 임대하면 감면받은 세금을 다시 냅니다. 이 감면을 받으면 다주택 중과도 적용하지 않습니다. 이 계산기는 감면을 취득세 본세에만 적용하고 지방교육세는 그대로 둡니다(관할 구청이 교육세까지 줄여 주면 실제 금액은 더 적습니다).</p>
+<p class="sub">2026년 8월 행정안전부가 발표한 개편안(40세 미만 청년 한도 300만원, 오피스텔 감면 대상 포함)은 2026-12-07 현재 국회 통과가 확인되지 않아 반영하지 않았습니다. 통과되면 바로 고칩니다.</p>
+
+<h2>계산 예시</h2>
+<h3>예시 1. 5억 아파트, 첫 집이 아닌 1주택, 84㎡</h3>
+<p>6억 이하라 1%, 취득세 500만원에 지방교육세 50만원, 85㎡ 이하라 농특세 0원 → 합계 550만원.</p>
+<h3>예시 2. 7억 아파트 1주택, 전용 110㎡</h3>
+<p>세율 1.67% → 취득세 1,169만원, 지방교육세 116만 9천원, 농특세 0.2% 140만원 → 합계 1,425만 9천원.</p>
+<h3>예시 3. 생애최초로 3억 빌라 구입</h3>
+<p>산출 취득세 300만원에서 200만원을 빼면 100만원, 지방교육세 30만원 → 합계 130만원.</p>
+<h3>예시 4. 서울에서 10억 아파트를 사서 3주택이 되는 경우 (85㎡ 초과)</h3>
+<p>조정대상지역 3주택이라 12% 중과: 취득세 1억 2천만원, 지방교육세 400만원, 농특세 1,000만원 → 합계 1억 3,400만원. 같은 집을 1주택으로 사면 3,300만원(3%+0.3%) + 농특세 200만원 = 3,500만원이니 차이가 약 1억원입니다.</p>
+<h3>예시 5. 5억 상가 구입</h3>
+<p>주택 외 부동산은 가격과 상관없이 4%: 취득세 2,000만원, 지방교육세 200만원, 농특세 100만원 → 합계 2,300만원(4.6%).</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>취득가액은 무엇을 넣나요?</h3>
+<p>매매라면 실제 거래가격(부동산 거래신고 금액)이 과세표준입니다. 분양받은 집은 분양가에 옵션·프리미엄을 더하고 부가가치세는 뺀 금액을 씁니다. 가족 간 거래처럼 시세보다 너무 싸게 사면 시가인정액으로 다시 잡을 수 있습니다.</p>
+<h3>언제까지 내야 하나요?</h3>
+<p>잔금일(또는 등기일 중 빠른 날)부터 60일 안에 신고·납부합니다. 늦으면 가산세가 붙습니다. 위택스나 관할 시·군·구청 세무과에서 신고하고, 보통 법무사가 등기와 함께 처리합니다.</p>
+<h3>일시적 2주택은 무엇인가요?</h3>
+<p>이사 등으로 새 집을 먼저 사고 기존 집을 3년(기존 집과 새 집이 모두 조정대상지역이면 2년) 안에 파는 경우입니다(지방세법 시행령 제28조의5). 이때는 2주택이라도 1주택 세율을 적용하고, 기한 안에 못 팔면 중과세율과의 차액을 추징합니다.</p>
+<h3>상속·증여·신축은요?</h3>
+<p>상속 2.8%(농지 2.3%), 증여 3.5%, 신축 2.8%로 매매와 다릅니다. 조정대상지역에서 시가표준액 3억원 이상 주택을 증여받으면 12%가 될 수 있습니다. 이 계산기는 매매만 계산합니다.</p>
+
+<div class="src">
+<b>기준과 출처</b> (확인일 2026-12-07, 세율은 법이 바뀌면 달라지므로 매년 1월 갱신 점검)<br>
+· 주택 1~3% 세율·6~9억 산식·주택 외 4%: <a href="https://www.law.go.kr/법령/지방세법/제11조">지방세법 제11조</a><br>
+· 다주택·법인 중과: <a href="https://www.law.go.kr/법령/지방세법/제13조의2">지방세법 제13조의2</a>, 주택 수 범위 <a href="https://www.law.go.kr/법령/지방세법/제13조의3">제13조의3</a><br>
+· 지방교육세: <a href="https://www.law.go.kr/법령/지방세법/제151조">지방세법 제151조</a> · 농어촌특별세: <a href="https://www.law.go.kr/법령/농어촌특별세법/제5조">농어촌특별세법 제5조</a><br>
+· 생애최초 감면: <a href="https://www.law.go.kr/법령/지방세특례제한법/제36조의3">지방세특례제한법 제36조의3</a> (2025-12-31 개정, 2028-12-31까지)<br>
+· 6~9억 세율 반올림 방식: <a href="https://www.songpa.go.kr/tax/tax_acquisition_house_1_1.html">송파구청 취득세 자동계산기</a>와 같게 맞췄습니다. 금액은 10원 미만을 버립니다.<br>
+· 조정대상지역: 국토교통부 공고(2025-10-16 서울 전역·경기 12곳, 2026-07-01 동탄·기흥·구리 추가)
+</div>
+
+<h2>다른 계산기</h2>
+<a class="next" href="/loan-calc/">주택담보대출 월 상환액 → 대출 이자 계산기</a>
+<a class="next" href="/pyeong-calc/">전용 85㎡는 몇 평? → 평수 계산기</a>
+<a class="next" href="/savings-calc/">잔금 모으기 → 예금·적금 이자 계산기</a>
+<a class="next" href="/">계산기 모음 전체 보기</a>
+</article>
+
+<!-- tool-nav -->
+<nav aria-label="무료 계산기 전체" style="margin:28px 0 0;padding:14px 16px;border-top:1px solid #d0d7de;font-size:.92rem;line-height:1.9"><b>무료 계산기 전체</b><br><a href="/alba-calc/">주휴수당·알바 월급 계산기</a> · <a href="/salary-calc/">연봉 실수령액 계산기</a> · <a href="/severance-calc/">퇴직금 계산기</a> · <a href="/leave-calc/">연차 계산기</a> · <a href="/savings-calc/">예금·적금 이자 계산기</a> · <a href="/pyeong-calc/">평수 계산기</a> · <a href="/percent-calc/">퍼센트 계산기</a> · <a href="/char-count/">글자수 세기</a> · <a href="/age-calc/">만 나이 계산기</a> · <a href="/date-calc/">날짜·D-day·영업일 계산기</a> · <a href="/loan-calc/">대출 이자 계산기</a> · <a href="/vat-calc/">부가세 계산기</a> · <a href="/discharge-calc/">전역일 계산기</a> · <a href="/bmi-calc/">BMI·비만도 계산기</a> · <a href="/bmr-calc/">기초대사량 계산기</a> · <a href="/car-tax/">자동차세 계산기</a> · <a href="/yearend-calc/">연말정산 계산기</a> · <a href="/insurance-calc/">4대보험 계산기</a> · <a href="/">계산기 모음 홈</a></nav>
+<!-- /tool-nav -->
+
+<footer>
+  이 계산기는 법령 원문을 옮긴 참고용 모의계산입니다. 주택 수 산정, 일시적 2주택·감면 요건, 시가인정액 적용에 따라 실제 세액이 달라질 수 있으니 신고 전 위택스나 관할 시·군·구청 세무과에 확인하세요.
+</footer>
+</main>
+<img src="https://hits.sh/kyoobaeklee.github.io/acquisition-tax.svg" alt="" width="1" height="1" style="position:absolute;left:-9999px">
+<script src="acq.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var won = function (x) { return Math.round(x).toLocaleString('ko-KR') + '원'; };
+var pct = function (r) { return (Math.round(r * 10000) / 100) + '%'; };
+function render() {
+  var house = $('kind').value === 'house', nv = $('n').value, corp = nv === 'corp', n = corp ? 1 : +nv;
+  $('nBox').hidden = !house; $('houseOpts').hidden = !house;
+  $('tempBox').hidden = !(n === 2 && $('adj').checked);
+  $('firstBox').hidden = !(n === 1 && !corp);
+  var p = Math.max(0, +$('price').value || 0) * 10000;
+  var r = acqTax({ kind: house ? 'house' : 'other', price: p, n: n, corp: corp, adj: $('adj').checked,
+    temp: !$('tempBox').hidden && $('temp').checked, big: $('big').checked, first: $('firstBox').hidden ? 0 : +$('first').value });
+  var rows = [['취득가액', won(p)], ['적용 세율', pct(r.rate) + (r.heavy ? ' (중과)' : '')], ['취득세', won(r.acq)]];
+  if (r.relief) rows.push(['└ 생애최초 감면', '−' + won(r.relief)]);
+  rows.push(['지방교육세', won(r.edu)], ['농어촌특별세', won(r.rural)], ['합계', won(r.total), 1]);
+  $('out').innerHTML = rows.map(function (x) { return '<tr' + (x[2] ? ' class="big"' : '') + '><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>'; }).join('');
+  var note = p ? '실효세율(합계 ÷ 취득가액) ' + pct(r.total / p) + '. ' : '';
+  if (house && !r.heavy && p > 6 * EOK && p <= 9 * EOK) note += '6~9억 구간은 가액×2/3−3 산식 세율입니다. ';
+  if (house && +$('first').value && !$('firstBox').hidden && p > 12 * EOK) note += '12억원을 넘으면 생애최초 감면을 받을 수 없습니다. ';
+  $('note').textContent = note + '잔금일부터 60일 안에 신고·납부하세요.';
+}
+['kind', 'n', 'price', 'big', 'adj', 'temp', 'first'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+render();
+</script>
+<p style="text-align:center;font-size:.85rem;color:#666;margin:32px 0 16px"><a href="/about.html">사이트 소개·문의</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+</body>
+</html>
